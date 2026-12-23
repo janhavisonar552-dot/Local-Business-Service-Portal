@@ -1,27 +1,37 @@
-const express = require("express");
+const jwt = require("jsonwebtoken");
 
-const router = express.Router();
+const protectAdmin = (req, res, next) => {
+    try {
+        const authHeader = req.headers.authorization;
 
-// Import controller functions
-const {
-    createRequest,
-    getAllRequests,
-    getRequestById,
-    updateRequestStatus
-} = require("../controllers/requestController");
+        if (!authHeader || !authHeader.startsWith("Bearer ")) {
+            return res.status(401).json({
+                success: false,
+                message: "Access denied. Please log in as admin."
+            });
+        }
 
-// API Routes
+        const token = authHeader.split(" ")[1];
 
-// Create a new service request
-router.post("/", createRequest);
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-// Get all service requests
-router.get("/", getAllRequests);
+        if (decoded.role !== "admin") {
+            return res.status(403).json({
+                success: false,
+                message: "Admin access required."
+            });
+        }
 
-// Get a request by ID
-router.get("/:id", getRequestById);
+        req.admin = decoded;
 
-// Update request status
-router.put("/:id/status", updateRequestStatus);
+        next();
 
-module.exports = router;
+    } catch (error) {
+        return res.status(401).json({
+            success: false,
+            message: "Invalid or expired authentication token."
+        });
+    }
+};
+
+module.exports = protectAdmin;

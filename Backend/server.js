@@ -22,6 +22,7 @@ app.get("/", (req, res) => {
 
 // API Routes
 app.use("/api/requests", require("./routes/serviceRoutes"));
+app.use("/api/auth", require("./routes/authRoutes"));
 
 // Server Port
 const PORT = process.env.PORT || 5000;

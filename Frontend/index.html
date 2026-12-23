@@ -5,13 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description"
+        content="ServiceHub connects customers with reliable professionals for plumbing, electrical, cleaning and painting services.">
+
     <title>ServiceHub | Professional Services</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <!-- CSS File -->
     <link rel="stylesheet" href="style.css">
@@ -20,10 +25,11 @@
 
 <body>
 
-    <!-- Header Section -->
+    <!-- ================= HEADER ================= -->
+
     <header class="header">
 
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main navigation">
 
             <div class="logo">
                 Service<span>Hub.</span>
@@ -36,15 +42,18 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
-            <a href="#booking" class="nav-btn">Book a Service</a>
+            <a href="#booking" class="nav-btn">
+                Book a Service
+            </a>
 
         </nav>
 
     </header>
 
 
-    <!-- Hero Section -->
     <main>
+
+        <!-- ================= HERO SECTION ================= -->
 
         <section class="hero" id="home">
 
@@ -81,7 +90,8 @@
         </section>
 
 
-        <!-- Services Section -->
+        <!-- ================= SERVICES SECTION ================= -->
+
         <section class="services" id="services">
 
             <div class="section-heading">
@@ -99,27 +109,54 @@
             <div class="service-container">
 
                 <div class="service-card">
+
                     <div class="service-icon">🔧</div>
+
                     <h3>Plumbing</h3>
-                    <p>Reliable plumbing solutions for your home and office.</p>
+
+                    <p>
+                        Reliable plumbing solutions for your home and office.
+                    </p>
+
                 </div>
 
+
                 <div class="service-card">
+
                     <div class="service-icon">⚡</div>
+
                     <h3>Electrical</h3>
-                    <p>Professional electrical installation and repair services.</p>
+
+                    <p>
+                        Professional electrical installation and repair services.
+                    </p>
+
                 </div>
 
+
                 <div class="service-card">
+
                     <div class="service-icon">🧹</div>
+
                     <h3>Cleaning</h3>
-                    <p>Keep your spaces clean, fresh and comfortable.</p>
+
+                    <p>
+                        Keep your spaces clean, fresh and comfortable.
+                    </p>
+
                 </div>
 
+
                 <div class="service-card">
+
                     <div class="service-icon">🎨</div>
+
                     <h3>Painting</h3>
-                    <p>Give your spaces a fresh look with expert painting.</p>
+
+                    <p>
+                        Give your spaces a fresh look with expert painting.
+                    </p>
+
                 </div>
 
             </div>
@@ -127,7 +164,8 @@
         </section>
 
 
-        <!-- About Section -->
+        <!-- ================= ABOUT SECTION ================= -->
+
         <section class="about" id="about">
 
             <div class="about-content">
@@ -148,7 +186,8 @@
         </section>
 
 
-        <!-- Booking Section -->
+        <!-- ================= BOOKING SECTION ================= -->
+
         <section class="booking" id="booking">
 
             <div class="section-heading">
@@ -157,19 +196,36 @@
 
                 <h2>Request a Service</h2>
 
-                <p>Tell us what you need. We'll help you get started.</p>
+                <p>
+                    Tell us what you need. We'll help you get started.
+                </p>
 
             </div>
 
             <form id="bookingForm">
 
-                <input type="text" id="customerName"
-                    placeholder="Your Full Name">
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Your Full Name"
+                    aria-label="Your Full Name"
+                    minlength="2"
+                    required
+                >
 
-                <input type="email" id="customerEmail"
-                    placeholder="Your Email Address">
+                <input
+                    type="email"
+                    id="customerEmail"
+                    placeholder="Your Email Address"
+                    aria-label="Your Email Address"
+                    required
+                >
 
-                <select id="serviceType">
+                <select
+                    id="serviceType"
+                    aria-label="Select a Service"
+                    required
+                >
 
                     <option value="">Select a Service</option>
                     <option value="Plumbing">Plumbing</option>
@@ -179,8 +235,13 @@
 
                 </select>
 
-                <textarea id="description"
-                    placeholder="Describe your requirements"></textarea>
+                <textarea
+                    id="description"
+                    placeholder="Describe your requirements"
+                    aria-label="Describe your requirements"
+                    minlength="10"
+                    required
+                ></textarea>
 
                 <button type="submit">
                     Submit Request
@@ -191,130 +252,229 @@
         </section>
 
 
-        <!-- Request Tracking Section -->
-<section class="tracking" id="tracking">
+        <!-- ================= REQUEST TRACKING ================= -->
 
-    <div class="section-heading">
+        <section class="tracking" id="tracking">
 
-        <span>TRACK YOUR REQUEST</span>
+            <div class="section-heading">
 
-        <h2>Where Is My Request?</h2>
+                <span>TRACK YOUR REQUEST</span>
 
-        <p>
-            Enter your Request ID to check the current status.
-        </p>
+                <h2>Where Is My Request?</h2>
 
-    </div>
+                <p>
+                    Enter your Request ID to check the current status.
+                </p>
 
-    <div class="tracking-container">
+            </div>
 
-        <input
-            type="text"
-            id="requestId"
-            placeholder="Enter your Request ID"
-        >
+            <div class="tracking-container">
 
-        <button id="trackButton">
-            Track Request
-        </button>
+                <input
+                    type="text"
+                    id="requestId"
+                    placeholder="Enter your Request ID"
+                    aria-label="Enter your Request ID"
+                >
 
-        <div id="trackingResult"></div>
+                <button type="button" id="trackButton">
+                    Track Request
+                </button>
 
-    </div>
+                <div
+                    id="trackingResult"
+                    role="status"
+                    aria-live="polite"
+                ></div>
 
-</section>
+            </div>
 
-
-<!-- Admin Dashboard -->
-
-<section class="admin-dashboard" id="admin">
-
-    <div class="section-heading">
-
-        <span>ADMINISTRATION</span>
-
-        <h2>Admin Dashboard</h2>
-
-        <p>Manage and monitor customer service requests.</p>
-
-    </div>
-
-    <!-- Dashboard Statistics -->
-
-    <div class="dashboard-stats">
-
-        <div class="stat-card">
-            <h3 id="totalRequests">0</h3>
-            <p>Total Requests</p>
-        </div>
-
-        <div class="stat-card">
-            <h3 id="pendingRequests">0</h3>
-            <p>Pending</p>
-        </div>
-
-        <div class="stat-card">
-            <h3 id="completedRequests">0</h3>
-            <p>Completed</p>
-        </div>
-
-    </div>
-
-    <!-- Requests Table -->
-
-    <div class="table-container">
-
-        <table>
-
-            <thead>
-
-                <tr>
-                    <th>Request ID</th>
-                    <th>Customer</th>
-                    <th>Email</th>
-                    <th>Service</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-
-            </thead>
-
-            <tbody id="requestsTable">
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</section>
+        </section>
 
 
-        <!-- Contact Section -->
+        <!-- ================= ADMIN DASHBOARD ================= -->
+
+        <section class="admin-dashboard" id="admin">
+
+            <div class="section-heading">
+
+                <span>ADMINISTRATION</span>
+
+                <h2>Admin Dashboard</h2>
+
+                <p>
+                    Manage and monitor customer service requests.
+                </p>
+
+            </div>
+
+
+            <!-- ADMIN LOGIN -->
+
+            <div id="adminLoginSection">
+
+                <form id="adminLoginForm">
+
+                    <h3>Admin Login</h3>
+
+                    <input
+                        type="text"
+                        id="adminUsername"
+                        placeholder="Enter Admin Username"
+                        aria-label="Admin Username"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        placeholder="Enter Admin Password"
+                        aria-label="Admin Password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit" id="adminLoginButton">
+                        Login
+                    </button>
+
+                    <p
+                        id="loginMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </div>
+
+
+            <!-- PROTECTED ADMIN DASHBOARD -->
+
+            <div id="adminDashboard" hidden>
+
+                <!-- Dashboard Header -->
+
+                <div class="dashboard-header">
+
+                    <h3>Welcome, Administrator!</h3>
+
+                    <button type="button" id="adminLogout">
+                        Logout
+                    </button>
+
+                </div>
+
+
+                <!-- Dashboard Statistics -->
+
+                <div class="dashboard-stats">
+
+                    <div class="stat-card">
+
+                        <h3 id="totalRequests">0</h3>
+
+                        <p>Total Requests</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3 id="pendingRequests">0</h3>
+
+                        <p>Pending</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3 id="completedRequests">0</h3>
+
+                        <p>Completed</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Customer Requests Table -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Request ID</th>
+
+                                <th>Customer</th>
+
+                                <th>Email</th>
+
+                                <th>Service</th>
+
+                                <th>Status</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="requestsTable">
+
+                            <!-- Requests will be loaded using JavaScript -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONTACT SECTION ================= -->
+
         <section class="contact" id="contact">
 
             <h2>Need Help?</h2>
 
-            <p>We're here to help you find the right service.</p>
+            <p>
+                We're here to help you find the right service.
+            </p>
 
         </section>
 
     </main>
 
 
-    <!-- Footer -->
+    <!-- ================= FOOTER ================= -->
+
     <footer>
 
         <h3>ServiceHub.</h3>
 
-        <p>Making professional services simple and accessible.</p>
+        <p>
+            Making professional services simple and accessible.
+        </p>
 
-        <p>© 2026 ServiceHub. All Rights Reserved.</p>
+        <p>
+            © 2026 ServiceHub. All Rights Reserved.
+        </p>
 
     </footer>
 
 
-    <!-- JavaScript File -->
+    <!-- ================= JAVASCRIPT ================= -->
+
     <script src="script.js"></script>
 
 </body>

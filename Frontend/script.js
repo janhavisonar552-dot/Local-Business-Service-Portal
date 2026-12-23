@@ -2,23 +2,37 @@
 // SERVICEHUB - FRONTEND JAVASCRIPT
 // =============================================
 
+// Backend API URLs
 const API_URL = "http://localhost:5000/api/requests";
+const AUTH_URL = "http://localhost:5000/api/auth";
 
 
 // =============================================
 // 1. SELECT HTML ELEMENTS
 // =============================================
 
+// Booking elements
 const bookingForm = document.getElementById("bookingForm");
-
 const customerName = document.getElementById("customerName");
 const customerEmail = document.getElementById("customerEmail");
 const serviceType = document.getElementById("serviceType");
 const description = document.getElementById("description");
 
+// Tracking elements
 const trackButton = document.getElementById("trackButton");
 const requestIdInput = document.getElementById("requestId");
 const trackingResult = document.getElementById("trackingResult");
+
+// Admin login elements
+const adminLoginForm = document.getElementById("adminLoginForm");
+const adminUsername = document.getElementById("adminUsername");
+const adminPassword = document.getElementById("adminPassword");
+const loginMessage = document.getElementById("loginMessage");
+const adminLoginSection = document.getElementById("adminLoginSection");
+
+// Admin dashboard elements
+const adminDashboard = document.getElementById("adminDashboard");
+const adminLogout = document.getElementById("adminLogout");
 
 const requestsTable = document.getElementById("requestsTable");
 
@@ -28,7 +42,148 @@ const completedRequests = document.getElementById("completedRequests");
 
 
 // =============================================
-// 2. EMAIL VALIDATION
+// 2. AUTHENTICATION
+// =============================================
+
+// Store the token for the current browser tab
+let authToken = sessionStorage.getItem("adminToken");
+
+
+// Show admin login
+function showLogin() {
+
+    adminLoginSection.hidden = false;
+    adminDashboard.hidden = true;
+
+}
+
+
+// Show admin dashboard
+function showDashboard() {
+
+    adminLoginSection.hidden = true;
+    adminDashboard.hidden = false;
+
+}
+
+
+// Logout admin
+function logoutAdmin() {
+
+    authToken = null;
+
+    sessionStorage.removeItem("adminToken");
+
+    requestsTable.innerHTML = "";
+
+    totalRequests.textContent = "0";
+    pendingRequests.textContent = "0";
+    completedRequests.textContent = "0";
+
+    adminLoginForm.reset();
+
+    loginMessage.textContent = "";
+
+    showLogin();
+
+}
+
+
+// =============================================
+// 3. ADMIN LOGIN
+// =============================================
+
+adminLoginForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const username = adminUsername.value.trim();
+    const password = adminPassword.value;
+
+    loginMessage.textContent = "Logging in...";
+
+    try {
+
+        const response = await fetch(`${AUTH_URL}/login`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                username,
+                password
+            })
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message || "Login failed."
+            );
+
+        }
+
+        if (!result.token) {
+
+            throw new Error("Authentication token was not received.");
+
+        }
+
+        // Save JWT token
+        authToken = result.token;
+
+        sessionStorage.setItem("adminToken", authToken);
+
+        loginMessage.textContent = "";
+
+        adminLoginForm.reset();
+
+        // Show dashboard
+        showDashboard();
+
+        // Load customer requests
+        await displayRequests();
+
+    }
+
+    catch (error) {
+
+        console.error("Login Error:", error);
+
+        loginMessage.textContent =
+            error.message || "Unable to login.";
+
+        logoutAdmin();
+
+        loginMessage.textContent =
+            error.message || "Unable to login.";
+
+    }
+
+});
+
+
+// =============================================
+// 4. ADMIN LOGOUT
+// =============================================
+
+adminLogout.addEventListener("click", function () {
+
+    logoutAdmin();
+
+    alert("You have been logged out successfully.");
+
+});
+
+
+// =============================================
+// 5. EMAIL VALIDATION
 // =============================================
 
 function validateEmail(email) {
@@ -41,66 +196,61 @@ function validateEmail(email) {
 
 
 // =============================================
-// 3. CUSTOMER BOOKING FORM
+// 6. CUSTOMER BOOKING FORM
 // =============================================
 
 bookingForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-    // Get form values
-
     const name = customerName.value.trim();
     const email = customerEmail.value.trim();
     const service = serviceType.value;
     const message = description.value.trim();
 
-
     // Validate customer name
-
     if (name.length < 2) {
 
         alert("Please enter a valid name.");
+
         customerName.focus();
+
         return;
 
     }
 
-
     // Validate email
-
     if (!validateEmail(email)) {
 
         alert("Please enter a valid email address.");
+
         customerEmail.focus();
+
         return;
 
     }
 
-
     // Validate service
-
     if (!service) {
 
         alert("Please select a service.");
+
         serviceType.focus();
+
         return;
 
     }
 
-
     // Validate description
-
     if (message.length < 10) {
 
         alert("Description must contain at least 10 characters.");
+
         description.focus();
+
         return;
 
     }
-
-
-    // Prepare booking data
 
     const requestData = {
 
@@ -111,10 +261,7 @@ bookingForm.addEventListener("submit", async function (event) {
 
     };
 
-
     try {
-
-        // Send booking data to backend
 
         const response = await fetch(API_URL, {
 
@@ -130,13 +277,7 @@ bookingForm.addEventListener("submit", async function (event) {
 
         });
 
-
-        // Convert response into JSON
-
         const result = await response.json();
-
-
-        // Check backend response
 
         if (!response.ok) {
 
@@ -146,17 +287,11 @@ bookingForm.addEventListener("submit", async function (event) {
 
         }
 
-
-        // Check MongoDB-generated ID
-
         if (!result._id) {
 
             throw new Error("Request ID was not returned by the server.");
 
         }
-
-
-        // Display success message
 
         alert(
             "Your service request has been submitted successfully!\n\n" +
@@ -164,24 +299,22 @@ bookingForm.addEventListener("submit", async function (event) {
             "\nStatus: " + result.status
         );
 
-
-        // Reset booking form
-
         bookingForm.reset();
 
+        // Refresh dashboard only if admin is logged in
+        if (authToken && !adminDashboard.hidden) {
 
-        // Refresh admin dashboard
+            await displayRequests();
 
-        displayRequests();
+        }
 
     }
-
 
     catch (error) {
 
         console.error("Booking Error:", error);
 
-        alert(error.message || "Something went wrong. Please try again.");
+        alert(error.message || "Something went wrong.");
 
     }
 
@@ -189,35 +322,31 @@ bookingForm.addEventListener("submit", async function (event) {
 
 
 // =============================================
-// 4. CUSTOMER REQUEST TRACKING
+// 7. CUSTOMER REQUEST TRACKING
 // =============================================
 
 trackButton.addEventListener("click", async function () {
 
     const enteredId = requestIdInput.value.trim();
 
-
-    // Check empty input
-
     if (!enteredId) {
 
-        trackingResult.textContent = "Please enter your Request ID.";
+        trackingResult.textContent =
+            "Please enter your Request ID.";
+
         return;
 
     }
 
+    trackingResult.textContent = "Checking your request...";
 
     try {
-
-        // Fetch request from MongoDB
 
         const response = await fetch(
             `${API_URL}/${encodeURIComponent(enteredId)}`
         );
 
-
         const request = await response.json();
-
 
         if (!response.ok) {
 
@@ -227,17 +356,12 @@ trackButton.addEventListener("click", async function () {
 
         }
 
-
-        // Display request details
-
         trackingResult.textContent =
             `Request ID: ${request._id} | ` +
-            `Customer: ${request.customerName} | ` +
             `Service: ${request.service} | ` +
             `Status: ${request.status}`;
 
     }
-
 
     catch (error) {
 
@@ -252,29 +376,48 @@ trackButton.addEventListener("click", async function () {
 
 
 // =============================================
-// 5. GET ALL REQUESTS FROM MONGODB
+// 8. GET ALL REQUESTS FROM MONGODB
 // =============================================
 
 async function getRequests() {
 
     try {
 
-        const response = await fetch(API_URL);
+        const response = await fetch(API_URL, {
+
+            method: "GET",
+
+            headers: {
+
+                "Authorization": `Bearer ${authToken}`
+
+            }
+
+        });
 
         const requests = await response.json();
 
+        if (response.status === 401 || response.status === 403) {
 
-        if (!response.ok) {
+            logoutAdmin();
 
-            throw new Error("Unable to fetch requests.");
+            throw new Error(
+                "Your session has expired. Please log in again."
+            );
 
         }
 
+        if (!response.ok) {
+
+            throw new Error(
+                requests.message || "Unable to fetch requests."
+            );
+
+        }
 
         return requests;
 
     }
-
 
     catch (error) {
 
@@ -288,13 +431,12 @@ async function getRequests() {
 
 
 // =============================================
-// 6. UPDATE DASHBOARD STATISTICS
+// 9. UPDATE DASHBOARD STATISTICS
 // =============================================
 
 function updateStatistics(requests) {
 
     totalRequests.textContent = requests.length;
-
 
     const pending = requests.filter(function (request) {
 
@@ -302,9 +444,7 @@ function updateStatistics(requests) {
 
     });
 
-
     pendingRequests.textContent = pending.length;
-
 
     const completed = requests.filter(function (request) {
 
@@ -312,22 +452,32 @@ function updateStatistics(requests) {
 
     });
 
-
     completedRequests.textContent = completed.length;
 
 }
 
 
 // =============================================
-// 7. DISPLAY REQUESTS IN ADMIN DASHBOARD
+// 10. DISPLAY REQUESTS IN ADMIN DASHBOARD
 // =============================================
 
 async function displayRequests() {
 
+    if (!authToken) {
+
+        showLogin();
+
+        return;
+
+    }
+
+    requestsTable.innerHTML = `
+        <tr>
+            <td colspan="6">Loading requests...</td>
+        </tr>
+    `;
+
     const requests = await getRequests();
-
-
-    // Check API error
 
     if (requests === null) {
 
@@ -343,13 +493,7 @@ async function displayRequests() {
 
     }
 
-
-    // Clear existing table
-
     requestsTable.innerHTML = "";
-
-
-    // Check empty requests
 
     if (requests.length === 0) {
 
@@ -371,16 +515,11 @@ async function displayRequests() {
 
     }
 
-
-    // Display each request
-
     requests.forEach(function (request) {
 
         const row = document.createElement("tr");
 
-
         // Customer details
-
         const values = [
 
             request._id,
@@ -389,7 +528,6 @@ async function displayRequests() {
             request.service
 
         ];
-
 
         values.forEach(function (value) {
 
@@ -401,9 +539,7 @@ async function displayRequests() {
 
         });
 
-
         // Status dropdown
-
         const statusCell = document.createElement("td");
 
         const statusSelect = document.createElement("select");
@@ -412,7 +548,6 @@ async function displayRequests() {
 
         statusSelect.dataset.id = request._id;
 
-
         const statuses = [
 
             "Pending",
@@ -420,7 +555,6 @@ async function displayRequests() {
             "Completed"
 
         ];
-
 
         statuses.forEach(function (status) {
 
@@ -434,16 +568,13 @@ async function displayRequests() {
 
         });
 
-
         statusSelect.value = request.status;
 
         statusCell.appendChild(statusSelect);
 
         row.appendChild(statusCell);
 
-
         // Delete button
-
         const actionCell = document.createElement("td");
 
         const deleteButton = document.createElement("button");
@@ -458,15 +589,9 @@ async function displayRequests() {
 
         row.appendChild(actionCell);
 
-
-        // Add row to table
-
         requestsTable.appendChild(row);
 
     });
-
-
-    // Update statistics
 
     updateStatistics(requests);
 
@@ -474,7 +599,7 @@ async function displayRequests() {
 
 
 // =============================================
-// 8. UPDATE REQUEST STATUS
+// 11. UPDATE REQUEST STATUS
 // =============================================
 
 requestsTable.addEventListener("change", async function (event) {
@@ -485,11 +610,21 @@ requestsTable.addEventListener("change", async function (event) {
 
     }
 
+    if (!authToken) {
 
-    const requestId = event.target.dataset.id;
+        logoutAdmin();
 
-    const newStatus = event.target.value;
+        return;
 
+    }
+
+    const statusSelect = event.target;
+
+    const requestId = statusSelect.dataset.id;
+
+    const newStatus = statusSelect.value;
+
+    statusSelect.disabled = true;
 
     try {
 
@@ -501,7 +636,9 @@ requestsTable.addEventListener("change", async function (event) {
 
                 headers: {
 
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+
+                    "Authorization": `Bearer ${authToken}`
 
                 },
 
@@ -514,9 +651,17 @@ requestsTable.addEventListener("change", async function (event) {
             }
         );
 
-
         const result = await response.json();
 
+        if (response.status === 401 || response.status === 403) {
+
+            logoutAdmin();
+
+            throw new Error(
+                "Session expired. Please log in again."
+            );
+
+        }
 
         if (!response.ok) {
 
@@ -526,16 +671,11 @@ requestsTable.addEventListener("change", async function (event) {
 
         }
 
-
         alert("Request status updated successfully!");
 
-
-        // Refresh dashboard
-
-        displayRequests();
+        await displayRequests();
 
     }
-
 
     catch (error) {
 
@@ -543,7 +683,13 @@ requestsTable.addEventListener("change", async function (event) {
 
         alert(error.message || "Unable to update request status.");
 
-        displayRequests();
+        await displayRequests();
+
+    }
+
+    finally {
+
+        statusSelect.disabled = false;
 
     }
 
@@ -551,7 +697,7 @@ requestsTable.addEventListener("change", async function (event) {
 
 
 // =============================================
-// 9. DELETE REQUEST
+// 12. DELETE REQUEST
 // =============================================
 
 requestsTable.addEventListener("click", async function (event) {
@@ -562,14 +708,19 @@ requestsTable.addEventListener("click", async function (event) {
 
     }
 
+    if (!authToken) {
+
+        logoutAdmin();
+
+        return;
+
+    }
 
     const requestId = event.target.dataset.id;
-
 
     const confirmation = confirm(
         "Are you sure you want to delete this request?"
     );
-
 
     if (!confirmation) {
 
@@ -577,17 +728,75 @@ requestsTable.addEventListener("click", async function (event) {
 
     }
 
+    try {
 
-    alert(
-        "Delete functionality requires a DELETE API route. " +
-        "We will connect it after implementing the backend endpoint."
-    );
+        const response = await fetch(
+            `${API_URL}/${encodeURIComponent(requestId)}`,
+            {
+
+                method: "DELETE",
+
+                headers: {
+
+                    "Authorization": `Bearer ${authToken}`
+
+                }
+
+            }
+        );
+
+        const result = await response.json();
+
+        if (response.status === 401 || response.status === 403) {
+
+            logoutAdmin();
+
+            throw new Error(
+                "Session expired. Please log in again."
+            );
+
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message || "Unable to delete request."
+            );
+
+        }
+
+        alert("Request deleted successfully!");
+
+        await displayRequests();
+
+    }
+
+    catch (error) {
+
+        console.error("Delete Error:", error);
+
+        alert(error.message || "Unable to delete request.");
+
+    }
 
 });
 
 
 // =============================================
-// 10. LOAD ADMIN DASHBOARD
+// 13. INITIALIZE APPLICATION
 // =============================================
 
-displayRequests();
+// Do not automatically load the protected dashboard.
+// Validate an existing session by requesting protected data.
+
+if (authToken) {
+
+    showDashboard();
+
+    displayRequests();
+
+} else {
+
+    showLogin();
+
+}
