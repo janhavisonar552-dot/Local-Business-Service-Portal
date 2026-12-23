@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ServiceHub | Professional Services</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+
+        <nav class="navbar">
+
+            <div class="logo">
+                Service<span>Hub.</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#booking" class="nav-btn">Book a Service</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Hero Section -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    YOUR TRUSTED SERVICE PARTNER
+                </span>
+
+                <h1>
+                    Professional Services,
+                    <span>Made Simple.</span>
+                </h1>
+
+                <p>
+                    Find reliable professionals for your everyday needs.
+                    Book services easily and experience quality you can trust.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#services" class="primary-btn">
+                        Explore Services
+                    </a>
+
+                    <a href="#booking" class="secondary-btn">
+                        Book Now →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+
+            <div class="section-heading">
+
+                <span>WHAT WE OFFER</span>
+
+                <h2>Our Popular Services</h2>
+
+                <p>
+                    Professional solutions for your everyday requirements.
+                </p>
+
+            </div>
+
+            <div class="service-container">
+
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Plumbing</h3>
+                    <p>Reliable plumbing solutions for your home and office.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Electrical</h3>
+                    <p>Professional electrical installation and repair services.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🧹</div>
+                    <h3>Cleaning</h3>
+                    <p>Keep your spaces clean, fresh and comfortable.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Painting</h3>
+                    <p>Give your spaces a fresh look with expert painting.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- About Section -->
+        <section class="about" id="about">
+
+            <div class="about-content">
+
+                <span>ABOUT SERVICEHUB</span>
+
+                <h2>Making Everyday Services Easier.</h2>
+
+                <p>
+                    ServiceHub connects customers with dependable
+                    service professionals. Our goal is to make
+                    discovering, requesting and managing services
+                    simple and convenient.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Booking Section -->
+        <section class="booking" id="booking">
+
+            <div class="section-heading">
+
+                <span>GET STARTED</span>
+
+                <h2>Request a Service</h2>
+
+                <p>Tell us what you need. We'll help you get started.</p>
+
+            </div>
+
+            <form id="bookingForm">
+
+                <input type="text" id="customerName"
+                    placeholder="Your Full Name">
+
+                <input type="email" id="customerEmail"
+                    placeholder="Your Email Address">
+
+                <select id="serviceType">
+
+                    <option value="">Select a Service</option>
+                    <option value="Plumbing">Plumbing</option>
+                    <option value="Electrical">Electrical</option>
+                    <option value="Cleaning">Cleaning</option>
+                    <option value="Painting">Painting</option>
+
+                </select>
+
+                <textarea id="description"
+                    placeholder="Describe your requirements"></textarea>
+
+                <button type="submit">
+                    Submit Request
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Request Tracking Section -->
+<section class="tracking" id="tracking">
+
+    <div class="section-heading">
+
+        <span>TRACK YOUR REQUEST</span>
+
+        <h2>Where Is My Request?</h2>
+
+        <p>
+            Enter your Request ID to check the current status.
+        </p>
+
+    </div>
+
+    <div class="tracking-container">
+
+        <input
+            type="text"
+            id="requestId"
+            placeholder="Enter your Request ID"
+        >
+
+        <button id="trackButton">
+            Track Request
+        </button>
+
+        <div id="trackingResult"></div>
+
+    </div>
+
+</section>
+
+
+<!-- Admin Dashboard -->
+
+<section class="admin-dashboard" id="admin">
+
+    <div class="section-heading">
+
+        <span>ADMINISTRATION</span>
+
+        <h2>Admin Dashboard</h2>
+
+        <p>Manage and monitor customer service requests.</p>
+
+    </div>
+
+    <!-- Dashboard Statistics -->
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <h3 id="totalRequests">0</h3>
+            <p>Total Requests</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="pendingRequests">0</h3>
+            <p>Pending</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="completedRequests">0</h3>
+            <p>Completed</p>
+        </div>
+
+    </div>
+
+    <!-- Requests Table -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Request ID</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="requestsTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+
+            <h2>Need Help?</h2>
+
+            <p>We're here to help you find the right service.</p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>ServiceHub.</h3>
+
+        <p>Making professional services simple and accessible.</p>
+
+        <p>© 2026 ServiceHub. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
